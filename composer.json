@@ -50,7 +50,16 @@
                 "name": "fas fa-hashtag",
                 "backgroundColor": "#f5a524",
                 "color": "#15120a"
-            }
+            },
+            "optional-dependencies": [
+                "flarum/tags",
+                "flarum/mentions",
+                "flarum/messages",
+                "flarum/sticky",
+                "ernestdefoe/presence",
+                "fof/forum-widgets-core",
+                "ernestdefoe/wardrobe"
+            ]
         }
     },
     "support": {
