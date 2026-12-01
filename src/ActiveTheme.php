@@ -34,7 +34,7 @@ class ActiveTheme
 {
     private const ID = 'ernestdefoe-lobby';
 
-    private const REGISTRY = 'Ernestdefoe\\Wardrobe\\ThemeRegistry';
+    private const REGISTRY = 'ErnestDefoe\\Wardrobe\\ThemeRegistry';
 
     /** Decided for the forum page being rendered in this process, if any. */
     private ?bool $page = null;

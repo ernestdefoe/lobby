@@ -187,7 +187,7 @@ class OnlineMembers
      */
     protected function activity(User $actor): array
     {
-        $class = 'Ernestdefoe\\Presence\\ActivityStore';
+        $class = 'ErnestDefoe\\Presence\\ActivityStore';
 
         if (! $this->extensions->isEnabled('ernestdefoe-presence') || ! class_exists($class)) {
             return [];
