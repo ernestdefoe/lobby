@@ -122,7 +122,6 @@ class QueryCountTest extends TestCase
         [$one, $rows1] = $this->measure('/api/discussions', ['include' => self::LIST_INCLUDE, 'page' => ['limit' => 1]], $actor);
         [$fifty, $rows50] = $this->measure('/api/discussions', ['include' => self::LIST_INCLUDE, 'page' => ['limit' => 50]], $actor);
 
-
         $this->assertSame(1, $rows1);
         $this->assertSame(50, $rows50);
         $this->assertSame($one, $fifty);
