@@ -24,6 +24,12 @@ class DiscussionResourceFields
 {
     public const EXCERPT_LENGTH = 160;
 
+    public function __construct(
+        private readonly ExtensionManager $extensions,
+        private readonly ActiveTheme $theme,
+    ) {
+    }
+
     public function __invoke(): array
     {
         return [
@@ -37,7 +43,7 @@ class DiscussionResourceFields
              */
             Schema\Str::make('lobbyExcerpt')
                 ->nullable()
-                ->visible(fn (Discussion $discussion, Context $context): bool => $context->listing() && self::wanted($context))
+                ->visible(fn (Discussion $discussion, Context $context): bool => $context->listing() && $this->wanted($context))
                 ->get(fn (Discussion $discussion): ?string => $this->excerpt($discussion)),
         ];
     }
@@ -52,10 +58,10 @@ class DiscussionResourceFields
      * slot under the title (rows.tsx) and does no excerpt work of its own: no
      * eager load, no field. Two excerpts per row was the 1.0.0 bug.
      */
-    public static function wanted(Context $context): bool
+    public function wanted(Context $context): bool
     {
-        return ! resolve(ExtensionManager::class)->isEnabled('fof-synopsis')
-            && resolve(ActiveTheme::class)->isLobby($context->request);
+        return ! $this->extensions->isEnabled('fof-synopsis')
+            && $this->theme->isLobby($context->request);
     }
 
     public function excerpt(Discussion $discussion): ?string

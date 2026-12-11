@@ -15,6 +15,7 @@ use Flarum\Http\SlugManager;
 use Flarum\Settings\SettingsRepositoryInterface;
 use Flarum\User\User;
 use Illuminate\Contracts\Cache\Repository as Cache;
+use Illuminate\Contracts\Container\Container;
 use Illuminate\Database\ConnectionInterface;
 
 /**
@@ -55,6 +56,8 @@ class OnlineMembers
         protected SettingsRepositoryInterface $settings,
         protected SlugManager $slugs,
         protected ExtensionManager $extensions,
+        // Presence is optional: its store can only be made once we know it is installed.
+        protected Container $container,
     ) {
     }
 
@@ -197,7 +200,7 @@ class OnlineMembers
             return [];
         }
 
-        $online = resolve($class)->online($actor);
+        $online = $this->container->make($class)->online($actor);
         $map = [];
 
         foreach ($online['members'] ?? [] as $member) {

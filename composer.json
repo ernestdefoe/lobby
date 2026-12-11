@@ -34,7 +34,10 @@
         "flarum/sticky": "The Pinned chip on discussion rows.",
         "ernestdefoe/presence": "What each person in the Online list is doing, under their name.",
         "fof/forum-widgets-core": "The Online list is offered as a widget.",
-        "ernestdefoe/wardrobe": "Run Lobby next to other themes and let members choose."
+        "ernestdefoe/wardrobe": "Run Lobby next to other themes and let members choose.",
+        "fof/synopsis": "Lobby shows Synopsis's excerpt under each title instead of its own.",
+        "ernestdefoe/bespoke": "Lobby's widgets are offered in Bespoke's sidebar.",
+        "flarum/subscriptions": "A Following filter on the discussion list."
     },
     "autoload": {
         "psr-4": {
@@ -62,7 +65,10 @@
                 "flarum/sticky",
                 "ernestdefoe/presence",
                 "fof/forum-widgets-core",
-                "ernestdefoe/wardrobe"
+                "ernestdefoe/wardrobe",
+                "fof/synopsis",
+                "ernestdefoe/bespoke",
+                "flarum/subscriptions"
             ]
         }
     },

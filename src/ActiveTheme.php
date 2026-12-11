@@ -11,6 +11,7 @@ namespace ErnestDefoe\Lobby;
 
 use Flarum\Extension\ExtensionManager;
 use Flarum\Http\RequestUtil;
+use Illuminate\Contracts\Container\Container;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
@@ -39,8 +40,11 @@ class ActiveTheme
     /** Decided for the forum page being rendered in this process, if any. */
     private ?bool $page = null;
 
-    public function __construct(protected ExtensionManager $extensions)
-    {
+    public function __construct(
+        protected ExtensionManager $extensions,
+        // Wardrobe is optional: its registry can only be made once we know it is installed.
+        protected Container $container,
+    ) {
     }
 
     public function decideForPage(ServerRequestInterface $request): void
@@ -63,7 +67,7 @@ class ActiveTheme
             return true;
         }
 
-        $registry = resolve(self::REGISTRY);
+        $registry = $this->container->make(self::REGISTRY);
 
         if (! in_array(self::ID, $registry->ids(), true)) {
             return true;
