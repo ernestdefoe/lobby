@@ -104,6 +104,21 @@
   .TagsLabel {
     font-size: 11px;
   }
+  // fof/discussion-views pins its count to the row's end, where Lobby keeps the reply count and,
+  // right to left, the avatar: here it reads in the meta line like the time and tags.
+  .item-discussion-views {
+    position: static;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    background: none;
+    font-size: 11px;
+
+    .icon {
+      margin: 0;
+      margin-inline-end: 3px;
+    }
+  }
 
   // flarum/tags pins the tag labels to the row's top-right on the index;
   // here they belong in the meta line, after the time.
