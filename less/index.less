@@ -69,7 +69,7 @@
   color: var(--lobby-dim);
   font-family: var(--lobby-mono);
   font-size: 18px;
-  margin-right: 6px;
+  margin-inline-end: 6px;
 }
 
 .LobbyChannelHeader-description {
@@ -87,7 +87,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-left: auto;
+  margin-inline-start: auto;
 
   // Direct lists only: a dropdown's own menu is a <ul> too, and must keep
   // core's show/hide.
@@ -209,7 +209,7 @@
     flex: 0 0 var(--lobby-rail-w);
     width: var(--lobby-rail-w);
     background: var(--lobby-rail);
-    border-left: 1px solid var(--lobby-border);
+    border-inline-start: 1px solid var(--lobby-border);
     padding: 18px 14px;
 
     // fof/forum-widgets-core's side section, adopted underneath.

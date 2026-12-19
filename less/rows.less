@@ -38,8 +38,8 @@
 .DiscussionListItem-badges {
   top: auto;
   bottom: -6px;
-  left: auto;
-  right: -6px;
+  inset-inline-start: auto;
+  inset-inline-end: -6px;
   margin: 0;
 
   .item-sticky {
@@ -192,7 +192,7 @@
 // The ⋮ menu sits over the stats on hover rather than beside them.
 @media @tablet-up {
   .DiscussionListItem-controls {
-    right: 8px;
+    inset-inline-end: 8px;
     top: 8px;
 
     .Dropdown-toggle {

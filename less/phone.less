@@ -20,8 +20,8 @@
     display: block;
     position: fixed;
     top: 0;
-    left: 0;
-    right: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
     z-index: var(--zindex-header);
   }
 
@@ -92,6 +92,11 @@
     transition: transform 0.2s ease;
     visibility: hidden;
 
+    // The drawer sits on the start edge, so it hides off that side.
+    &:dir(rtl) {
+      transform: translateX(102%);
+    }
+
     .lobby-drawer-open & {
       transform: none;
       visibility: visible;
@@ -115,8 +120,8 @@
   // Inside the drawer the menus open as core's phone menus do.
   .LobbySidebar-controls .NotificationsDropdown .Dropdown-menu,
   .LobbySidebar-controls .DialogsDropdown .Dropdown-menu {
-    left: 8px !important;
-    right: 8px !important;
+    inset-inline-start: 8px !important;
+    inset-inline-end: 8px !important;
   }
 
   // ernestdefoe/mobile-tab draws its own bottom bar. Lobby's tab bar takes
@@ -140,8 +145,8 @@
   .LobbyShell-tabbar {
     display: block;
     position: fixed;
-    left: 0;
-    right: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
     bottom: 0;
     z-index: var(--zindex-header);
   }
@@ -176,7 +181,7 @@
   .LobbyTab-badge {
     position: absolute;
     top: -6px;
-    left: calc(~'100% - 4px');
+    inset-inline-start: calc(~'100% - 4px');
     min-width: 16px;
     padding: 0 5px;
     border-radius: 9px;
@@ -287,10 +292,10 @@
   .LobbyRow-stats {
     position: absolute;
     top: 10px;
-    right: 8px;
+    inset-inline-end: 8px;
   }
   .LobbyRow-meta {
-    padding-right: 48px;
+    padding-inline-end: 48px;
   }
   .LobbyRow-last {
     display: none;
@@ -305,7 +310,7 @@
   .LobbyFab {
     display: flex;
     position: fixed;
-    right: 16px;
+    inset-inline-end: 16px;
     bottom: calc(~'84px + env(safe-area-inset-bottom, 0px)');
     z-index: var(--zindex-header);
     width: 56px;

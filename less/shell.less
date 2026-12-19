@@ -18,7 +18,7 @@
   position: fixed;
   top: 0;
   bottom: 0;
-  left: 0;
+  inset-inline-start: 0;
   width: var(--lobby-sidebar-w);
   z-index: calc(~'var(--zindex-header) + 1');
 }
@@ -26,17 +26,17 @@
 @media @tablet-up {
   .App {
     padding-top: 0;
-    padding-left: var(--lobby-sidebar-w);
+    padding-inline-start: var(--lobby-sidebar-w);
   }
   .App-header,
   .App-navigation {
     display: none !important;
   }
   .App-composer {
-    left: var(--lobby-sidebar-w);
+    inset-inline-start: var(--lobby-sidebar-w);
   }
   .App-footer {
-    padding-left: 0;
+    padding-inline-start: 0;
   }
 }
 
@@ -45,7 +45,7 @@
   display: flex;
   flex-direction: column;
   background: var(--lobby-sidebar);
-  border-right: 1px solid var(--lobby-border);
+  border-inline-end: 1px solid var(--lobby-border);
   color: var(--lobby-text);
   font-size: 14px;
 }
@@ -257,7 +257,7 @@
 }
 
 .LobbyCount {
-  margin-left: auto;
+  margin-inline-start: auto;
   min-width: 20px;
   padding: 1px 7px;
   border-radius: 10px;
@@ -378,7 +378,7 @@
 }
 
 .LobbyUnreadDot {
-  margin-left: auto;
+  margin-inline-start: auto;
   flex: 0 0 8px;
   height: 8px;
   border-radius: 50%;
@@ -393,7 +393,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  padding: 8px 8px 8px 12px;
+  padding-block: 8px;
+  padding-inline: 12px 8px;
   padding-bottom: calc(~'8px + env(safe-area-inset-bottom, 0px)');
   border-top: 1px solid var(--lobby-border);
   background: var(--lobby-panel);
@@ -426,7 +427,7 @@
 
 .LobbyDot {
   position: absolute;
-  right: -2px;
+  inset-inline-end: -2px;
   bottom: -2px;
   width: 12px;
   height: 12px;
@@ -540,21 +541,21 @@
   .NotificationsDropdown-unread,
   .Bubble {
     top: 2px;
-    right: 2px;
+    inset-inline-end: 2px;
   }
   // Menus open upward and inward: the panel is at the foot of the screen.
   .Dropdown-menu {
     top: auto !important;
     bottom: 100% !important;
-    right: 0;
-    left: auto;
+    inset-inline-end: 0;
+    inset-inline-start: auto;
     margin-bottom: 6px;
   }
   .NotificationsDropdown .Dropdown-menu,
   .DialogsDropdown .Dropdown-menu {
     position: fixed;
-    left: calc(~'var(--lobby-sidebar-w) + 8px') !important;
-    right: auto !important;
+    inset-inline-start: calc(~'var(--lobby-sidebar-w) + 8px') !important;
+    inset-inline-end: auto !important;
     bottom: 8px !important;
     max-height: calc(~'100vh - 16px');
   }

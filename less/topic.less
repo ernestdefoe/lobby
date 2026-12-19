@@ -48,7 +48,7 @@
     margin: 0;
     padding: 18px 16px;
     background: var(--lobby-rail);
-    border-left: 1px solid var(--lobby-border);
+    border-inline-start: 1px solid var(--lobby-border);
     min-height: calc(~'100vh - 60px');
   }
   .DiscussionPage-nav {
@@ -131,7 +131,7 @@
     box-sizing: content-box;
 
     & + .Avatar {
-      margin-left: -6px;
+      margin-inline-start: -6px;
     }
   }
 }
@@ -140,7 +140,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-left: auto;
+  margin-inline-start: auto;
 
   .Button {
     height: 32px;
@@ -159,7 +159,7 @@
   }
   // flarum/subscriptions' Follow control is a split button.
   .ButtonGroup .Button + .Button {
-    margin-left: -1px;
+    margin-inline-start: -1px;
   }
 }
 
@@ -327,7 +327,7 @@
   .Post-actions {
     position: absolute;
     top: -14px;
-    right: 12px;
+    inset-inline-end: 12px;
     z-index: 3;
     opacity: 0;
     pointer-events: none;
@@ -434,10 +434,10 @@
 
 .LobbyPost-gutterTime {
   position: absolute;
-  left: -8px;
+  inset-inline-start: -8px;
   top: 6px;
   width: 50px;
-  text-align: right;
+  text-align: end;
   white-space: nowrap;
   font-size: 10.5px;
   color: var(--lobby-dim);
@@ -453,7 +453,8 @@
 
 .LobbyReplyTo {
   display: block;
-  padding: 6px 0 0 56px;
+  padding-block: 6px 0;
+  padding-inline: 56px 0;
   margin-bottom: -6px;
   font-size: 12px;
   color: var(--lobby-faint);
@@ -517,7 +518,8 @@
 // Event posts: one grey system line.
 .LobbyPost--event .EventPost {
   margin: 0;
-  padding: 6px 0 6px 56px;
+  padding-block: 6px;
+  padding-inline: 56px 0;
   border: 0;
   background: transparent;
   box-shadow: none;
@@ -528,7 +530,7 @@
     position: static;
     float: none;
     width: auto;
-    margin-right: 8px;
+    margin-inline-end: 8px;
     font-size: 13px;
     color: var(--lobby-faint);
   }
@@ -580,7 +582,7 @@
   }
   dd {
     margin: 0;
-    text-align: right;
+    text-align: end;
   }
 }
 
@@ -672,8 +674,8 @@
 .LobbyShell-dock {
   position: fixed;
   bottom: 0;
-  left: var(--lobby-sidebar-w);
-  right: 0;
+  inset-inline-start: var(--lobby-sidebar-w);
+  inset-inline-end: 0;
   z-index: 5;
   pointer-events: none;
 
@@ -684,7 +686,7 @@
 
 @media (min-width: 1100px) {
   .LobbyShell-dock {
-    right: @lobby-topic-rail;
+    inset-inline-end: @lobby-topic-rail;
   }
 }
 
@@ -699,7 +701,8 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 8px 0 16px;
+  padding-block: 0;
+  padding-inline: 16px 8px;
   border-radius: 12px;
   border: 1px solid var(--lobby-input-border);
   background: var(--lobby-input);
@@ -749,7 +752,7 @@
 // The composer itself, docked under the stream column.
 @media @tablet-up {
   .App--discussion .App-composer {
-    left: var(--lobby-sidebar-w);
+    inset-inline-start: var(--lobby-sidebar-w);
   }
 }
 
@@ -770,8 +773,8 @@
     }
   }
   .LobbyShell-dock {
-    left: 0;
-    right: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
   }
   .LobbyMessageBar {
     padding: 10px 12px calc(~'14px + env(safe-area-inset-bottom, 0px)');
@@ -818,7 +821,7 @@
       margin: 0;
 
       .Badge {
-        margin-left: 0;
+        margin-inline-start: 0;
       }
     }
     .Post-container {
@@ -838,10 +841,10 @@
     }
   }
   .LobbyReplyTo {
-    padding-left: 48px;
+    padding-inline-start: 48px;
   }
   .LobbyPost--event .EventPost {
-    padding-left: 48px;
+    padding-inline-start: 48px;
   }
   .LobbyPost-gutterTime {
     display: none;
