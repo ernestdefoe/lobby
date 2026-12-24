@@ -145,7 +145,9 @@
 .LobbySidebar-scroll {
   flex: 1 1 auto;
   overflow-y: auto;
-  overscroll-behavior: contain;
+  // No `overscroll-behavior: contain`: Chrome applies it even when a short
+  // menu has nothing to scroll, so the page stood still under the pointer.
+  // The phone drawer keeps it (phone.less).
   padding-bottom: 12px;
   scrollbar-width: thin;
   scrollbar-color: var(--lobby-border) transparent;

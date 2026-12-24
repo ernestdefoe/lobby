@@ -102,6 +102,10 @@
       visibility: visible;
     }
   }
+  // An open drawer keeps a swipe to itself, so the page behind stays put.
+  .LobbySidebar-scroll {
+    overscroll-behavior: contain;
+  }
   .LobbyShell-scrim {
     display: block;
     position: fixed;
