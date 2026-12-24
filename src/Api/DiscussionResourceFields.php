@@ -16,6 +16,7 @@ use Flarum\Discussion\Discussion;
 use Flarum\Extension\ExtensionManager;
 use Flarum\Post\CommentPost;
 use s9e\TextFormatter\Utils;
+use Tobyz\JsonApiServer\Context as JsonApiContext;
 
 /**
  * The one-line excerpt under each discussion title.
@@ -58,7 +59,7 @@ class DiscussionResourceFields
      * slot under the title (rows.tsx) and does no excerpt work of its own: no
      * eager load, no field. Two excerpts per row was the 1.0.0 bug.
      */
-    public function wanted(Context $context): bool
+    public function wanted(JsonApiContext $context): bool
     {
         return ! $this->extensions->isEnabled('fof-synopsis')
             && $this->theme->isLobby($context->request);

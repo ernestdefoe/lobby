@@ -21,6 +21,7 @@ use Flarum\Settings\SettingsRepositoryInterface;
 use Flarum\Tags\Tag;
 use Illuminate\Contracts\Filesystem\Factory as Filesystems;
 use Psr\Http\Message\ServerRequestInterface;
+use Tobyz\JsonApiServer\Context as JsonApiContext;
 
 return [
     (new Extend\Frontend('forum'))
@@ -100,7 +101,7 @@ return [
          * half-loaded model (a null createdAt blanks core's PostStream).
          */
         ->endpoint('index', fn (Endpoint\Index $endpoint) => $endpoint->eagerLoad(
-            fn (array $included, Context $context) => resolve(Api\DiscussionResourceFields::class)->wanted($context) ? ['firstPost'] : []
+            fn (array $included, JsonApiContext $context) => resolve(Api\DiscussionResourceFields::class)->wanted($context) ? ['firstPost'] : []
         )),
 
     /*
